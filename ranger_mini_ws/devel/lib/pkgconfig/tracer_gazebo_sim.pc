@@ -1,0 +1,8 @@
+prefix=/home/yuezk/zancun/ranger_mini_ws/devel
+
+Name: tracer_gazebo_sim
+Description: Description of tracer_gazebo_sim
+Version: 0.0.1
+Cflags: -I/home/yuezk/zancun/ranger_mini_ws/src/ugv_gazebo_sim-old_version/tracer/tracer_gazebo_sim/include
+Libs: -L${prefix}/lib 
+Requires: roscpp sensor_msgs
