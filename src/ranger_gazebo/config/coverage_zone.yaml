@@ -1,0 +1,9 @@
+# A complete 4 x 3 sweep in the central aisle of lab.sdf.
+coverage_planner:
+  ros__parameters:
+    spacing: 0.65
+    clearance: 0.40
+    bounds: [-0.65, -0.60, 1.85, 1.25]
+    start_x: -0.375
+    start_y: -0.325
+    fixed_yaw: 0.0

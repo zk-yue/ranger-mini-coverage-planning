@@ -1,8 +1,0 @@
-prefix=/home/yuezk/zancun/ranger_mini_ws/devel
-
-Name: urdf_geometry_parser
-Description: Description of urdf_geometry_parser
-Version: 0.1.0
-Cflags: -I/home/yuezk/zancun/ranger_mini_ws/src/ugv_gazebo_sim-old_version/ranger/urdf_geometry_parser/include
-Libs: -L${prefix}/lib -lurdf_geometry_parser
-Requires: roscpp urdf

@@ -1,8 +1,0 @@
-prefix=/home/yuezk/zancun/ranger_mini_ws/devel
-
-Name: autokit
-Description: Description of autokit
-Version: 1.0.0
-Cflags: 
-Libs: -L${prefix}/lib 
-Requires: 

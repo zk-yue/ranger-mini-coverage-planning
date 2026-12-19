@@ -1,0 +1,39 @@
+name: ROS 2 Humble
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  humble:
+    runs-on: ubuntu-22.04
+    container: ros:humble-ros-base-jammy
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          source /opt/ros/humble/setup.bash
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential python3-colcon-common-extensions python3-pip
+          rosdep update --rosdistro humble
+          rosdep install --from-paths src --ignore-src --rosdistro humble -y
+          python3 -m pip install --no-cache-dir ruff==0.11.12
+      - name: Lint
+        run: |
+          ruff check src scripts
+          ruff format --check src scripts
+      - name: Build and test
+        run: |
+          source scripts/env.bash
+          colcon build
+          source install/local_setup.bash
+          colcon test --python-testing pytest --return-code-on-test-failure
+          colcon test-result --verbose
+          python3 scripts/smoke_test.py

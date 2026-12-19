@@ -1,5 +1,0 @@
-<?xml version="1.0"?>
-<launch>
-
-    <node pkg="rviz" type="rviz" name="rviz" args="-d $(find ranger_mini_rviz)/config/rviz/show_mycar.rviz" />
-</launch>

@@ -1,0 +1,19 @@
+coverage_planner:
+  ros__parameters:
+    spacing: 0.65       # meters, rounded to the nearest map pixel
+    clearance: 0.40     # square half-width around every segment in meters
+    free_threshold: 20
+    start_x: 0.0
+    start_y: 0.0
+    # Optional map-frame bounds for sample centers and fixed target yaw in radians.
+    # bounds: [-0.65, -0.60, 1.85, 1.25]
+    # fixed_yaw: 0.0
+    battery_steps: 0
+    # For simulated recharging, set a positive budget and a flat list of x,y pairs.
+    # stations: [0.0, 0.0, 8.0, 1.0]
+    sweep_axis: horizontal  # horizontal, vertical or auto (shorter of both)
+    search: bfs             # bfs, dstar or dstar8 (10/14 costs)
+    dock_policy: network    # network or euclidean (ranking only)
+    use_costmap: false      # full Nav2 global costmap in navigation mode
+    route_file: ~/.ros/ranger/route.json
+    checkpoint_file: ""     # Opt in with a separate writable JSON file

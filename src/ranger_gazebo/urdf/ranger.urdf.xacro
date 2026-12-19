@@ -1,0 +1,194 @@
+<?xml version="1.0"?>
+<robot name="ranger" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="controllers" default="$(find ranger_gazebo)/config/controllers.yaml"/>
+  <xacro:property name="pi_2" value="${pi/2}"/>
+  <!-- AgileX Ranger Mini, SolidWorks export. See NOTICE and scripts/prepare_meshes.py. -->
+  <material name="shell"><color rgba="0.097 0.119 0.145 1"/></material>
+  <material name="graphite"><color rgba="0.045 0.054 0.068 1"/></material>
+  <material name="rubber"><color rgba="0.017 0.019 0.024 1"/></material>
+  <material name="alloy"><color rgba="0.34 0.395 0.445 1"/></material>
+  <material name="orange"><color rgba="0.99 0.26 0.018 1"/></material>
+  <material name="glass"><color rgba="0.012 0.10 0.14 1"/></material>
+
+  <xacro:macro name="part" params="file material xyz:='0 0 0' rpy:='0 0 0'">
+    <visual>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <geometry><mesh filename="package://ranger_gazebo/meshes/${file}.stl"/></geometry>
+      <material name="${material}"/>
+    </visual>
+  </xacro:macro>
+
+  <!-- Recenter the original base at the ground projection of the steering-axis midpoint. -->
+  <xacro:property name="body" value="-0.084515 0 0.2168"/>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.0282558474 0.0000521904 0.325202856"/>
+      <mass value="17.8446713847014"/>
+      <inertia ixx="0.114563750888" ixy="1.005056e-6" ixz="-0.00308015585"
+               iyy="0.256407019815" iyz="-1.267698e-6" izz="0.339399434379"/>
+    </inertial>
+    <xacro:part file="base_link_shell" material="shell" xyz="${body}"/>
+    <xacro:part file="base_link_graphite" material="graphite" xyz="${body}"/>
+    <xacro:part file="base_link_grille" material="graphite" xyz="${body}"/>
+    <xacro:part file="base_link_rails" material="alloy" xyz="${body}"/>
+    <xacro:part file="base_link_bumper" material="orange" xyz="${body}"/>
+    <collision>
+      <origin xyz="-0.002 0 0.308"/>
+      <geometry><box size="0.556 0.275 0.182"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.002 0 0.351"/>
+      <geometry><box size="0.516 0.491 0.105"/></geometry>
+    </collision>
+    <!-- Project-specific 2D lidar mounted above the factory deck rails. -->
+    <visual>
+      <origin xyz="0 0 0.414"/>
+      <geometry><cylinder radius="0.054" length="0.022"/></geometry>
+      <material name="graphite"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.438"/>
+      <geometry><cylinder radius="0.046" length="0.026"/></geometry>
+      <material name="glass"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.458"/>
+      <geometry><cylinder radius="0.05" length="0.014"/></geometry>
+      <material name="graphite"/>
+    </visual>
+  </link>
+  <link name="laser"/>
+  <joint name="laser_joint" type="fixed">
+    <parent link="base_link"/><child link="laser"/><origin xyz="0 0 0.438"/>
+  </joint>
+  <gazebo reference="base_link">
+    <sensor type="gpu_lidar" name="laser">
+      <pose>0 0 0.438 0 0 0</pose>
+      <topic>scan</topic>
+      <update_rate>10</update_rate>
+      <always_on>true</always_on>
+      <lidar>
+        <scan><horizontal>
+          <samples>720</samples><resolution>1</resolution>
+          <min_angle>-${pi}</min_angle><max_angle>${pi}</max_angle>
+        </horizontal></scan>
+        <range><min>0.12</min><max>20.0</max><resolution>0.01</resolution></range>
+      </lidar>
+    </sensor>
+    <sensor type="imu" name="imu">
+      <always_on>true</always_on>
+      <topic>imu</topic>
+      <update_rate>100</update_rate>
+      <imu>
+        <angular_velocity>
+          <z><noise type="gaussian"><mean>0</mean><stddev>0.002</stddev></noise></z>
+        </angular_velocity>
+      </imu>
+    </sensor>
+  </gazebo>
+
+  <!-- CAD axes map (x,y,z) to (y,x,-z). Keep the ROS joint axes +Z and +Y. -->
+  <xacro:property name="cad_rpy" value="${pi} 0 ${pi_2}"/>
+  <xacro:macro name="corner" params="name wheel x y *steer_inertia *drive_inertia">
+    <link name="${name}_steering">
+      <xacro:insert_block name="steer_inertia"/>
+      <xacro:part file="${name}_steering_link" material="graphite" rpy="${cad_rpy}"/>
+    </link>
+    <joint name="${name}_steering_joint" type="revolute">
+      <origin xyz="${x} ${y} 0.2725"/>
+      <parent link="base_link"/><child link="${name}_steering"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="-2.1" upper="2.1" effort="25" velocity="6.28"/>
+    </joint>
+    <link name="${name}_wheel">
+      <xacro:insert_block name="drive_inertia"/>
+      <xacro:part file="${wheel}_wheel_link_hub" material="alloy" rpy="${cad_rpy}"/>
+      <xacro:part file="${wheel}_wheel_link_tire" material="rubber" rpy="${cad_rpy}"/>
+      <collision>
+        <origin rpy="${pi_2} 0 0"/>
+        <geometry><cylinder radius="0.0935" length="0.0556"/></geometry>
+      </collision>
+    </link>
+    <joint name="${name}_wheel_joint" type="continuous">
+      <origin xyz="0 0 -0.179"/>
+      <parent link="${name}_steering"/><child link="${name}_wheel"/>
+      <axis xyz="0 1 0"/>
+      <limit effort="15" velocity="20"/>
+    </joint>
+    <gazebo reference="${name}_wheel"><mu1>1.0</mu1><mu2>1.0</mu2></gazebo>
+  </xacro:macro>
+
+  <xacro:corner name="front_left" wheel="ffl" x="0.179145" y="0.18">
+    <inertial>
+      <origin xyz="1.2678E-05 -0.0078125 -0.060941" rpy="${cad_rpy}"/>
+      <mass value="0.30421"/>
+      <inertia ixx="0.00022406" ixy="-5.3036E-09" ixz="-1.2289E-08" iyy="0.00021285" iyz="-2.5969E-08" izz="0.00027948" />
+    </inertial>
+    <inertial>
+      <origin xyz="2.498E-05 -0.0016559 1.1185E-05" rpy="${cad_rpy}"/>
+      <mass value="1.1363"/>
+      <inertia ixx="0.0049366" ixy="-9.2744E-07" ixz="2.0492E-07" iyy="0.002578" iyz="9.052E-08" izz="0.0025791" />
+    </inertial>
+  </xacro:corner>
+  <xacro:corner name="front_right" wheel="ffr" x="0.179145" y="-0.18">
+    <inertial>
+      <origin xyz="5.813E-06 0.0078149 -0.060941" rpy="${cad_rpy}"/>
+      <mass value="0.30422"/>
+      <inertia ixx="0.00022406" ixy="-6.6817E-09" ixz="7.4999E-08" iyy="0.00021285" iyz="-1.9079E-08" izz="0.00027948" />
+    </inertial>
+    <inertial>
+      <origin xyz="-1.6563E-05 0.0016472 -2.7857E-05" rpy="${cad_rpy}"/>
+      <mass value="1.1364"/>
+      <inertia ixx="0.0049371" ixy="-9.2722E-07" ixz="-1.9886E-07" iyy="0.0025793" iyz="-6.7378E-08" izz="0.0025805" />
+    </inertial>
+  </xacro:corner>
+  <xacro:corner name="rear_left" wheel="rfl" x="-0.179145" y="0.18">
+    <inertial>
+      <origin xyz="9.6737E-06 -0.0079979 -0.062261" rpy="${cad_rpy}"/>
+      <mass value="0.2968"/>
+      <inertia ixx="0.00021788" ixy="-5.0547E-08" ixz="-7.6105E-09" iyy="0.00020665" iyz="1.9139E-08" izz="0.00026712" />
+    </inertial>
+    <inertial>
+      <origin xyz="2.035E-05 -0.0016588 -8.7225E-06" rpy="${cad_rpy}"/>
+      <mass value="1.1361"/>
+      <inertia ixx="0.0049373" ixy="-9.2167E-07" ixz="1.9763E-07" iyy="0.0025788" iyz="3.731E-07" izz="0.002579" />
+    </inertial>
+  </xacro:corner>
+  <xacro:corner name="rear_right" wheel="rfr" x="-0.179145" y="-0.18">
+    <inertial>
+      <origin xyz="0.00010875 0.0077929 -0.060976" rpy="${cad_rpy}"/>
+      <mass value="0.30421"/>
+      <inertia ixx="0.00022406" ixy="1.5622E-07" ixz="7.4851E-09" iyy="0.00021285" iyz="1.9677E-08" izz="0.00027948" />
+    </inertial>
+    <inertial>
+      <origin xyz="3.1298E-06 0.0016568 -9.7006E-06" rpy="${cad_rpy}"/>
+      <mass value="1.1361"/>
+      <inertia ixx="0.0049373" ixy="3.3232E-05" ixz="-1.942E-07" iyy="0.0025802" iyz="-1.2121E-07" izz="0.0025792" />
+    </inertial>
+  </xacro:corner>
+
+  <xacro:macro name="interfaces" params="name">
+    <joint name="${name}_steering_joint">
+      <command_interface name="position"><param name="min">-2.1</param><param name="max">2.1</param></command_interface>
+      <state_interface name="position"/><state_interface name="velocity"/>
+    </joint>
+    <joint name="${name}_wheel_joint">
+      <command_interface name="velocity"><param name="min">-20</param><param name="max">20</param></command_interface>
+      <state_interface name="position"/><state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+  <ros2_control name="Ranger" type="system">
+    <hardware><plugin>gz_ros2_control/GazeboSimSystem</plugin></hardware>
+    <xacro:interfaces name="front_left"/><xacro:interfaces name="front_right"/>
+    <xacro:interfaces name="rear_left"/><xacro:interfaces name="rear_right"/>
+  </ros2_control>
+  <gazebo>
+    <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(arg controllers)</parameters>
+    </plugin>
+    <plugin filename="ignition-gazebo-odometry-publisher-system" name="ignition::gazebo::systems::OdometryPublisher">
+      <odom_frame>odom</odom_frame><robot_base_frame>base_link</robot_base_frame>
+      <odom_topic>/odom</odom_topic><odom_publish_frequency>50</odom_publish_frequency>
+    </plugin>
+  </gazebo>
+</robot>

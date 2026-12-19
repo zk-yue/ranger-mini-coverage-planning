@@ -1,0 +1,44 @@
+# Fuse measured wheel velocities and yaw rate in the continuous odom frame.
+# AMCL or SLAM owns map -> odom.
+ranger_ekf:
+  ros__parameters:
+    frequency: 50.0
+    sensor_timeout: 0.20
+    two_d_mode: true
+    publish_tf: true
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_link
+    world_frame: odom
+    odom0: wheel/odom
+    odom0_config: [false, false, false, false, false, false,
+                   true, true, false, false, false, true,
+                   false, false, false]
+    imu0: imu
+    imu0_config: [false, false, false, false, false, false,
+                  false, false, false, false, false, true,
+                  false, false, false]
+
+# Optional second filter. Disable AMCL TF when it owns map -> odom.
+ranger_map_ekf:
+  ros__parameters:
+    frequency: 30.0
+    two_d_mode: true
+    publish_tf: true
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_link
+    world_frame: map
+    odom0: wheel/odom
+    odom0_config: [false, false, false, false, false, false,
+                   true, true, false, false, false, true,
+                   false, false, false]
+    imu0: imu
+    imu0_config: [false, false, false, false, false, true,
+                  false, false, false, false, false, true,
+                  false, false, false]
+    imu0_relative: true
+    pose0: amcl_pose
+    pose0_config: [true, true, false, false, false, false,
+                   false, false, false, false, false, false,
+                   false, false, false]

@@ -1,0 +1,13 @@
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+extend-exclude = [".legacy", "build", "install", "log"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+# Humble launch_testing uses a pytest hook removed in pytest 9.
+addopts = "-p no:launch_testing -p no:launch_ros"
+testpaths = ["src"]
+pythonpath = ["src/ranger_coverage", "src/ranger_sim", "src/ranger_gazebo"]

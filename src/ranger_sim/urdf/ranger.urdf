@@ -1,0 +1,107 @@
+<?xml version="1.0"?>
+<robot name="ranger_mini">
+  <material name="body"><color rgba="0.07 0.38 0.56 1"/></material>
+  <material name="rubber"><color rgba="0.10 0.12 0.15 1"/></material>
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.17"/>
+      <geometry><box size="0.52 0.27 0.15"/></geometry>
+      <material name="body"/>
+    </visual>
+  </link>
+  <link name="laser">
+    <visual>
+      <geometry><cylinder radius="0.045" length="0.05"/></geometry>
+      <material name="rubber"/>
+    </visual>
+  </link>
+  <joint name="laser_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser"/>
+    <origin xyz="0 0 0.27"/>
+  </joint>
+
+  <link name="front_left_steering"/>
+  <joint name="front_left_steering_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="front_left_steering"/>
+    <origin xyz="0.18 0.171585 0.1"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.1" upper="2.1" effort="5" velocity="6.28"/>
+  </joint>
+  <link name="front_left_wheel">
+    <visual>
+      <origin rpy="1.570796 0 0"/>
+      <geometry><cylinder radius="0.1" length="0.055"/></geometry>
+      <material name="rubber"/>
+    </visual>
+  </link>
+  <joint name="front_left_wheel_joint" type="continuous">
+    <parent link="front_left_steering"/>
+    <child link="front_left_wheel"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <link name="front_right_steering"/>
+  <joint name="front_right_steering_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="front_right_steering"/>
+    <origin xyz="0.18 -0.171585 0.1"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.1" upper="2.1" effort="5" velocity="6.28"/>
+  </joint>
+  <link name="front_right_wheel">
+    <visual>
+      <origin rpy="1.570796 0 0"/>
+      <geometry><cylinder radius="0.1" length="0.055"/></geometry>
+      <material name="rubber"/>
+    </visual>
+  </link>
+  <joint name="front_right_wheel_joint" type="continuous">
+    <parent link="front_right_steering"/>
+    <child link="front_right_wheel"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <link name="rear_left_steering"/>
+  <joint name="rear_left_steering_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="rear_left_steering"/>
+    <origin xyz="-0.18 0.171585 0.1"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.1" upper="2.1" effort="5" velocity="6.28"/>
+  </joint>
+  <link name="rear_left_wheel">
+    <visual>
+      <origin rpy="1.570796 0 0"/>
+      <geometry><cylinder radius="0.1" length="0.055"/></geometry>
+      <material name="rubber"/>
+    </visual>
+  </link>
+  <joint name="rear_left_wheel_joint" type="continuous">
+    <parent link="rear_left_steering"/>
+    <child link="rear_left_wheel"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <link name="rear_right_steering"/>
+  <joint name="rear_right_steering_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="rear_right_steering"/>
+    <origin xyz="-0.18 -0.171585 0.1"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.1" upper="2.1" effort="5" velocity="6.28"/>
+  </joint>
+  <link name="rear_right_wheel">
+    <visual>
+      <origin rpy="1.570796 0 0"/>
+      <geometry><cylinder radius="0.1" length="0.055"/></geometry>
+      <material name="rubber"/>
+    </visual>
+  </link>
+  <joint name="rear_right_wheel_joint" type="continuous">
+    <parent link="rear_right_steering"/>
+    <child link="rear_right_wheel"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+</robot>

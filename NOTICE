@@ -1,0 +1,41 @@
+4WIS4WID robot SLAM and path planning
+
+The new ROS 2 code is licensed under Apache-2.0.
+
+src/ranger_bringup/config/nav2.yaml is adapted from Navigation2, Humble
+nav2_bringup/params/nav2_params.yaml (Apache-2.0).
+https://github.com/ros-navigation/navigation2/tree/humble/nav2_bringup
+
+The maps under src/ranger_bringup/maps come from ranger_mini_ws/src/
+ranger_mini_navigation/map at revision 468e11abecbe7d3a73aae392b70d2a85ff0f7b09
+of this repository. Image paths have been made relative. The original repository
+did not specify a license for these assets. They are excluded from the new
+code license. Confirm redistribution rights before publishing them.
+
+The Gazebo lab world, lab map, recording rig and new ROS 2 control code
+under src/ranger_gazebo are new work for this project under Apache-2.0.
+
+The Ranger Mini mesh geometry and CAD inertial data come from AgileX Robotics,
+ugv_gazebo_sim, ranger/ranger_mini, revision 4b4c3114c168d574bccd37fd6b29d9127875e744.
+https://github.com/agilexrobotics/ugv_gazebo_sim/tree/4b4c3114c168d574bccd37fd6b29d9127875e744/ranger/ranger_mini
+The original ROS 1 workspace included the same nine STL files and URDF.
+The upstream package.xml declares BSD without naming a specific variant.
+These assets are excluded from the Apache-2.0 grant for new code. Confirm
+the applicable BSD terms before redistributing the meshes.
+
+scripts/prepare_meshes.py groups existing triangles by material for Gazebo.
+The ROS 2 Xacro adapts reference frames, joint axes, collision primitives,
+colors and lidar mounting. See src/ranger_gazebo/MODEL.md for details.
+
+Additional ROS 1 data at revision 468e11abecbe7d3a73aae392b70d2a85ff0f7b09
+includes the room map in Sprinkler_Robot_Path_Planning/map, mymap1 and
+three pose graphs in cartographer_ros/map, and converted experiment
+data from Sprinkler_Robot_Path_Planning and ranger_mini_ws/src/path_planning.
+The scenes and catalog under src/ranger_gazebo adapt room.world and
+ranger_mini_ws/src/ugv_gazebo_sim-old_version/ranger/ranger_mini_gazebo/worlds.
+Original assets and derived experimental data are excluded from the grant
+for new code. Verify redistribution rights separately.
+
+The virtual axle message fields follow ros-drivers/four_wheel_steering_msgs
+(BSD, Vincent Rousseau). The Cartographer Lua options follow the ROS 2
+Cartographer examples (Apache-2.0, The Cartographer Authors).

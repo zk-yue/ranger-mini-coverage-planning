@@ -1,0 +1,16 @@
+# The 12-point central aisle sweep, with live battery management in Gazebo.
+coverage_planner:
+  ros__parameters:
+    spacing: 0.65
+    clearance: 0.40
+    bounds: [-0.65, -0.60, 1.85, 1.25]
+    start_x: -0.375
+    start_y: -0.325
+    fixed_yaw: 0.0
+    stations: [0.925, -0.325]
+    range_m: 10.0
+    reserve: 0.11
+lab_battery:
+  ros__parameters:
+    initial_fraction: 0.74
+    charge_per_second: 0.12

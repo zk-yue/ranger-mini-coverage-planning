@@ -1,8 +1,0 @@
-prefix=/home/yuezk/zancun/ranger_mini_ws/devel
-
-Name: ranger_mini_navigation
-Description: Description of ranger_mini_navigation
-Version: 0.0.0
-Cflags: 
-Libs: -L${prefix}/lib 
-Requires: 
