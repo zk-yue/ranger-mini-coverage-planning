@@ -434,6 +434,6 @@ To test restart recovery in Gazebo, keep localhost domains 87 and 88 free of oth
 
 ## Migration and license
 
-The [ROS 1 baseline](https://github.com/zk-yue/4WIS4WID_robot_SLAM_and_path_planning/tree/468e11abecbe7d3a73aae392b70d2a85ff0f7b09) contains the historical Cartographer workspace, Gazebo plugins, D* experiments and binary caches. The ROS 2 workspace supports both SLAM Toolbox and Cartographer. Load `.pbstream` files with Cartographer.
+The [ROS 1 baseline](https://github.com/zk-yue/ranger-mini-coverage-planning/tree/v1.0.0-ros1) contains the historical Cartographer workspace, Gazebo plugins, D* experiments and binary caches. The ROS 2 workspace supports both SLAM Toolbox and Cartographer. Load `.pbstream` files with Cartographer.
 
 The new code is licensed under [Apache-2.0](LICENSE). AgileX declares BSD for the Ranger Mini CAD package without specifying the variant. Confirm the applicable terms before redistributing its meshes. The original example maps have no explicit redistribution license. Check permissions before distributing them. See [NOTICE](NOTICE) for attribution.

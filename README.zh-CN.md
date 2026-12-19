@@ -431,6 +431,6 @@ python3 scripts/smoke_test.py
 
 ## 迁移与许可
 
-旧版工作区见 [ROS 1 基线 468e11a](https://github.com/zk-yue/4WIS4WID_robot_SLAM_and_path_planning/tree/468e11abecbe7d3a73aae392b70d2a85ff0f7b09)。历史 Cartographer、Gazebo 插件、D* 实验脚本及二进制缓存不参与 ROS 2 构建。新版可选择 SLAM Toolbox 或 Cartographer。旧版 `.pbstream` 由 Cartographer 读取。
+旧版工作区见 [ROS 1 基线 468e11a](https://github.com/zk-yue/ranger-mini-coverage-planning/tree/v1.0.0-ros1)。历史 Cartographer、Gazebo 插件、D* 实验脚本及二进制缓存不参与 ROS 2 构建。新版可选择 SLAM Toolbox 或 Cartographer。旧版 `.pbstream` 由 Cartographer 读取。
 
 新代码采用 [Apache-2.0](LICENSE)。AgileX 的模型包声明使用 BSD，未注明具体版本，分发网格前请核实适用条款。原地图没有明确的授权声明，发布或再分发前需确认权利。来源与适用范围见 [NOTICE](NOTICE)。
